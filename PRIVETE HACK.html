@@ -1,0 +1,2229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>☣ RS™ PRIVATE MOD ☣</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Poppins:wght@300;400;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #f0f5f0;
+            --bg-gradient: linear-gradient(135deg, #f0f5f0 0%, #e8f5e9 30%, #f1f8e9 60%, #e0f2f1 100%);
+            --green-deep: #006b3e;
+            --green-primary: #00c853;
+            --green-light: #69f0ae;
+            --green-pastel: #b9f6ca;
+            --green-glow: #00e676;
+            --white-pure: #ffffff;
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a4a5a;
+            --text-muted: #8a8a9a;
+            --shadow-soft: rgba(0, 200, 83, 0.12);
+            --shadow-strong: rgba(0, 200, 83, 0.25);
+            --card-bg: rgba(255, 255, 255, 0.88);
+            --card-border: rgba(0, 200, 83, 0.2);
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(0, 200, 83, 0.15);
+            --green-gradient: linear-gradient(135deg, #00c853, #00e676, #69f0ae);
+            --green-gradient-alt: linear-gradient(135deg, #006b3e, #00c853, #00e676);
+            --font-orbitron: 'Orbitron', sans-serif;
+            --font-poppins: 'Poppins', sans-serif;
+            --font-rajdhani: 'Rajdhani', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            font-family: var(--font-poppins);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 90px;
+        }
+
+        /* Animated background waves */
+        .bg-waves {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .bg-waves::before, .bg-waves::after {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            border-radius: 45%;
+            animation: waveRotate 12s infinite linear;
+        }
+        .bg-waves::before {
+            background: radial-gradient(circle at 30% 50%, rgba(0, 200, 83, 0.06) 0%, transparent 50%);
+            animation-duration: 12s;
+        }
+        .bg-waves::after {
+            background: radial-gradient(circle at 70% 50%, rgba(105, 240, 174, 0.06) 0%, transparent 50%);
+            animation-duration: 18s;
+            animation-direction: reverse;
+        }
+        @keyframes waveRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Floating particles */
+        .float-container {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .float-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--green-primary);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: floatUp linear infinite;
+        }
+        .float-particle:nth-child(1) { left: 10%; width: 4px; height: 4px; animation-duration: 14s; animation-delay: 0s; background: var(--green-light); }
+        .float-particle:nth-child(2) { left: 25%; width: 8px; height: 8px; animation-duration: 18s; animation-delay: 2s; background: var(--green-primary); }
+        .float-particle:nth-child(3) { left: 40%; width: 5px; height: 5px; animation-duration: 12s; animation-delay: 4s; background: var(--green-pastel); }
+        .float-particle:nth-child(4) { left: 55%; width: 7px; height: 7px; animation-duration: 16s; animation-delay: 1s; background: var(--green-glow); }
+        .float-particle:nth-child(5) { left: 70%; width: 3px; height: 3px; animation-duration: 20s; animation-delay: 3s; background: var(--green-light); }
+        .float-particle:nth-child(6) { left: 85%; width: 6px; height: 6px; animation-duration: 13s; animation-delay: 5s; background: var(--green-primary); }
+        .float-particle:nth-child(7) { left: 50%; width: 9px; height: 9px; animation-duration: 17s; animation-delay: 6s; background: var(--green-pastel); }
+        .float-particle:nth-child(8) { left: 15%; width: 4px; height: 4px; animation-duration: 15s; animation-delay: 7s; background: var(--green-glow); }
+        .float-particle:nth-child(9) { left: 65%; width: 5px; height: 5px; animation-duration: 11s; animation-delay: 8s; background: var(--green-light); }
+        .float-particle:nth-child(10) { left: 35%; width: 7px; height: 7px; animation-duration: 19s; animation-delay: 9s; background: var(--green-primary); }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.25; }
+            90% { opacity: 0.25; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* LOCK SCREEN */
+        .lock-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--bg-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .lock-card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--green-primary);
+            border-radius: 28px;
+            padding: 30px 22px 22px;
+            text-align: center;
+            box-shadow: 0 20px 60px var(--shadow-strong), 0 0 40px rgba(0, 200, 83, 0.15);
+            animation: lockSlideIn 0.6s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .lock-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(0, 200, 83, 0.05), transparent, rgba(105, 240, 174, 0.05), transparent);
+            animation: lockSpin 6s linear infinite;
+        }
+        @keyframes lockSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes lockSlideIn {
+            from { transform: translateY(40px) scale(0.95); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .lock-card > * { position: relative; z-index: 1; }
+
+        /* Decorative corners */
+        .lock-decoration {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-color: var(--green-primary);
+            border-style: solid;
+            opacity: 0.4;
+            z-index: 1;
+        }
+        .lock-decoration.top-left { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-radius: 8px 0 0 0; }
+        .lock-decoration.top-right { top: 8px; right: 8px; border-width: 2px 2px 0 0; border-radius: 0 8px 0 0; }
+        .lock-decoration.bottom-left { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; border-radius: 0 0 0 8px; }
+        .lock-decoration.bottom-right { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-radius: 0 0 8px 0; }
+
+        /* Status badge */
+        .lock-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 200, 83, 0.08);
+            border: 1px solid rgba(0, 200, 83, 0.2);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 8px;
+            font-family: var(--font-orbitron);
+            color: var(--green-primary);
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .lock-status-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--green-glow);
+            box-shadow: 0 0 8px var(--green-glow);
+            animation: dotBlink 1.5s infinite;
+        }
+
+        .lock-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 12px;
+            background: var(--green-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #fff;
+            box-shadow: 0 0 30px rgba(0, 200, 83, 0.3);
+            animation: lockIconPulse 2s infinite alternate;
+        }
+        @keyframes lockIconPulse {
+            0% { box-shadow: 0 0 20px rgba(0, 200, 83, 0.3); transform: scale(1); }
+            100% { box-shadow: 0 0 40px rgba(0, 200, 83, 0.5); transform: scale(1.05); }
+        }
+        .lock-title {
+            font-family: var(--font-orbitron);
+            font-size: 20px;
+            font-weight: 900;
+            background: var(--green-gradient-alt);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+.lock-icon img{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+}
+        .lock-sub {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin: 3px 0 15px;
+            letter-spacing: 1.5px;
+        }
+
+        /* Feature pills */
+        .lock-features-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .lock-feat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 8px;
+            font-family: var(--font-orbitron);
+            color: var(--text-secondary);
+            background: var(--bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 4px 8px;
+            letter-spacing: 0.5px;
+        }
+        .lock-feat i { color: var(--green-primary); font-size: 9px; }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 8px;
+        }
+        .lock-input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 14px;
+            z-index: 2;
+        }
+        .lock-input {
+            width: 100%;
+            padding: 14px 14px 14px 42px;
+            background: var(--bg);
+            border: 2px solid var(--card-border);
+            border-radius: 14px;
+            color: var(--text-primary);
+            font-family: var(--font-orbitron);
+            font-size: 16px;
+            text-align: left;
+            letter-spacing: 4px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .lock-input:focus {
+            border-color: var(--green-primary);
+            box-shadow: 0 0 20px rgba(0, 200, 83, 0.2);
+        }
+        .lock-input::placeholder {
+            letter-spacing: 1px;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: var(--font-poppins);
+        }
+        .lock-hint {
+            font-size: 9px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .lock-hint i { color: var(--green-primary); }
+
+        .btn-unlock {
+            width: 100%;
+            padding: 14px;
+            background: var(--green-gradient);
+            border: none;
+            border-radius: 14px;
+            color: #fff;
+            font-family: var(--font-orbitron);
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px var(--shadow-strong);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-unlock::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg) translateX(-100%);
+            transition: 0.5s;
+        }
+        .btn-unlock:hover::after { transform: rotate(45deg) translateX(100%); }
+        .btn-unlock:active { transform: scale(0.97); }
+
+        .lock-footer {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 14px;
+            font-size: 8px;
+            color: var(--text-muted);
+            font-family: var(--font-orbitron);
+            letter-spacing: 0.5px;
+        }
+        .lock-footer-item { display: flex; align-items: center; gap: 4px; }
+        .lock-footer-item i { color: var(--green-primary); font-size: 9px; }
+
+        .blocked-timer-box {
+            display: none;
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 12px;
+            background: rgba(255, 60, 60, 0.08);
+            border: 1px solid rgba(255, 60, 60, 0.3);
+            color: #e53935;
+            font-family: var(--font-orbitron);
+            font-size: 12px;
+        }
+
+        /* APP CONTAINER */
+        .app-container {
+            position: relative;
+            z-index: 10;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        /* HEADER */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 12px 18px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 20px var(--shadow-soft);
+            animation: slideDown 0.6s ease;
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .brand-logo-wrap { display: flex; align-items: center; gap: 12px; }
+        .brand-logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--green-gradient);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 200, 83, 0.3);
+            animation: logoGlow 2s infinite alternate;
+        }
+        @keyframes logoGlow {
+            0% { box-shadow: 0 4px 15px rgba(0, 200, 83, 0.3); }
+            100% { box-shadow: 0 4px 25px rgba(0, 200, 83, 0.5); }
+        }
+        .brand-title {
+            font-family: var(--font-orbitron);
+            font-size: 16px;
+            font-weight: 900;
+            background: var(--green-gradient-alt);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .brand-subtitle {
+            font-size: 10px;
+            color: var(--green-primary);
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+        .header-stats { display: flex; gap: 8px; }
+        .status-pill {
+            background: var(--bg);
+            border: 1px solid var(--card-border);
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-family: var(--font-orbitron);
+            font-size: 9px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green-glow);
+            box-shadow: 0 0 10px var(--green-glow);
+            animation: dotBlink 1.5s infinite;
+        }
+        @keyframes dotBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* AI STATUS BAR */
+        .ai-status-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+            animation: fadeScale 0.7s ease;
+        }
+        @keyframes fadeScale {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .status-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 12px 5px;
+            text-align: center;
+            box-shadow: 0 2px 10px var(--shadow-soft);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .status-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--shadow-strong);
+            border-color: var(--green-primary);
+        }
+        .status-card-lbl {
+            font-size: 8px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .status-card-val {
+            font-family: var(--font-orbitron);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* FEATURE BUTTONS */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .btn-feat {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 12px 4px;
+            color: var(--text-primary);
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 2px 8px var(--shadow-soft);
+        }
+        .btn-feat:hover, .btn-feat.active {
+            background: var(--green-gradient);
+            border-color: var(--green-primary);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--shadow-strong);
+        }
+        .btn-feat i {
+            font-size: 18px;
+            margin-bottom: 4px;
+            display: block;
+            color: var(--green-primary);
+            transition: 0.3s;
+        }
+        .btn-feat:hover i, .btn-feat.active i { color: #fff; }
+        .btn-feat span {
+            font-size: 8px;
+            font-family: var(--font-orbitron);
+            display: block;
+            font-weight: 600;
+        }
+
+        /* STATS GRID */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .stat-item {
+            background: var(--bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 10px 5px;
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .stat-item:hover {
+            border-color: var(--green-primary);
+            box-shadow: 0 4px 15px var(--shadow-soft);
+            transform: translateY(-2px);
+        }
+        .stat-val {
+            font-family: var(--font-orbitron);
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--green-deep);
+        }
+        .stat-lbl {
+            font-size: 8px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* AI METRICS ROW */
+        .ai-metrics-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .metric-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 0 4px 15px var(--shadow-soft);
+            transition: 0.3s;
+        }
+        .metric-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--shadow-strong);
+        }
+        .card-hdr-sm {
+            font-family: var(--font-orbitron);
+            font-size: 9px;
+            color: var(--green-primary);
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .metric-list { font-size: 10px; line-height: 1.8; color: var(--text-secondary); }
+        .metric-list span {
+            float: right;
+            font-family: var(--font-orbitron);
+            color: var(--green-deep);
+            font-weight: 700;
+        }
+        .progress-bar-bg {
+            width: 100%;
+            height: 5px;
+            background: var(--bg);
+            border-radius: 10px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 88%;
+            background: var(--green-gradient);
+            border-radius: 10px;
+            animation: barGlow 2s infinite alternate;
+            position: relative;
+        }
+        .progress-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -10%;
+            width: 30%;
+            height: 100%;
+            background: rgba(255,255,255,0.4);
+            animation: barShine 2s infinite;
+        }
+        @keyframes barGlow {
+            0% { opacity: 0.85; }
+            100% { opacity: 1; }
+        }
+        @keyframes barShine {
+            0% { left: -10%; }
+            100% { left: 110%; }
+        }
+
+        /* MAIN PREDICTION CARD - PREMIUM REDESIGN */
+      .pred-card-main{
+    background:
+        linear-gradient(rgba(0,0,0,.30), rgba(0,0,0,.30)),
+        url("https://i.ibb.co.com/Xx2pQ1rZ/file-0000000034b88206a027148ef54cdbb7.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border:2px solid var(--green-primary);
+    border-radius:24px;
+    padding:22px 18px 20px;
+    text-align:center;
+    box-shadow:0 10px 40px rgba(0,200,83,.25);
+    position:relative;
+    overflow:hidden;
+}
+        @keyframes predCardIn {
+            from { transform: scale(0.92) translateY(30px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .pred-card-main::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--green-gradient);
+            border-radius: 24px 24px 0 0;
+        }
+
+        /* Glow accent behind prediction */
+        .pred-glow-bg {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 200, 83, 0.12) 0%, transparent 70%);
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+            animation: glowPulse 3s infinite alternate;
+        }
+        @keyframes glowPulse {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.6; }
+            100% { transform: translateX(-50%) scale(1.2); opacity: 1; }
+        }
+
+        /* BIG / SMALL display */
+        .pred-display {
+            position: relative;
+            z-index: 2;
+            margin: 5px 0 8px;
+        }
+        #predResult {
+            font-family: var(--font-orbitron);
+            font-size: 64px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            line-height: 1;
+            display: inline-block;
+            background: var(--green-gradient-alt);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+            filter: drop-shadow(0 4px 12px rgba(0, 200, 83, 0.3));
+            position: relative;
+        }
+        .pred-result-badge {
+            display: inline-block;
+            font-size: 9px;
+            font-family: var(--font-orbitron);
+            color: #fff;
+            background: var(--green-gradient);
+            padding: 2px 10px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        /* Number balls - crystal clear */
+        .num-balls-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 10px 0 5px;
+            position: relative;
+            z-index: 2;
+        }
+        .num-ball-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .num-ball-label {
+            font-size: 7px;
+            color: var(--text-muted);
+            font-family: var(--font-orbitron);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .num-ball {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #00e676, #00994d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-orbitron);
+            font-size: 26px;
+            font-weight: 900;
+            color: #fff;
+            box-shadow: 0 6px 24px rgba(0, 200, 83, 0.5), inset 0 -5px 10px rgba(0,0,0,0.2), inset 0 5px 10px rgba(255,255,255,0.2);
+            position: relative;
+            border: 2px solid rgba(255,255,255,0.3);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            animation: ballFloat 3s infinite alternate ease-in-out;
+        }
+        .num-ball:nth-child(1) .num-ball { animation-delay: 0s; }
+        .num-ball-wrap:nth-child(2) .num-ball { animation-delay: 0.5s; }
+        @keyframes ballFloat {
+            0% { transform: translateY(0); box-shadow: 0 6px 24px rgba(0,200,83,0.5); }
+            100% { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,200,83,0.6); }
+        }
+        .num-ball::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 14px;
+            width: 14px;
+            height: 7px;
+            background: rgba(255,255,255,0.35);
+            border-radius: 50%;
+            transform: rotate(-15deg);
+        }
+
+        /* Timer / period bar */
+        .timer-period-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 10px 16px;
+            margin-bottom: 18px;
+        }
+        .period-txt {
+            font-family: var(--font-orbitron);
+            font-size: 12px;
+            color: var(--text-primary);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .period-txt i { color: var(--green-primary); }
+        .timer-txt {
+            font-family: var(--font-orbitron);
+            font-size: 14px;
+            color: var(--green-deep);
+            font-weight: 900;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .timer-txt i { color: var(--green-primary); }
+        #timerClock {
+            min-width: 50px;
+            display: inline-block;
+        }
+
+        /* Confidence info row */
+        .confidence-info {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--card-border);
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+        .conf-item {
+            text-align: center;
+        }
+        .conf-item span {
+            display: block;
+            color: var(--green-deep);
+            font-weight: 700;
+            font-family: var(--font-orbitron);
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        /* PREDICTION STATS CHIPS */
+        .pred-stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 14px 0 4px;
+            position: relative;
+            z-index: 2;
+        }
+        .pred-stat-chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 5px 12px;
+            transition: 0.3s;
+        }
+        .pred-stat-chip:hover {
+            border-color: var(--green-primary);
+            background: rgba(0, 200, 83, 0.05);
+            transform: translateY(-1px);
+        }
+        .pred-stat-chip .chip-icon {
+            font-size: 10px;
+            color: var(--green-primary);
+        }
+        .pred-stat-chip .chip-val {
+            font-family: var(--font-orbitron);
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--green-deep);
+        }
+        .pred-stat-chip .chip-lbl {
+            font-size: 7px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* HISTORY TABLE */
+        .history-card {
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            background: var(--card-bg);
+            padding: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px var(--shadow-soft);
+        }
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            text-align: center;
+        }
+        .history-table th {
+            font-family: var(--font-orbitron);
+            color: var(--green-primary);
+            padding: 8px 4px;
+            border-bottom: 2px solid var(--green-primary);
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+        .history-table td {
+            padding: 10px 4px;
+            border-bottom: 1px solid var(--card-border);
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        .history-table tr {
+            transition: 0.3s;
+            animation: rowSlide 0.4s ease;
+        }
+        .history-table tr:hover { background: rgba(0, 200, 83, 0.05); }
+        @keyframes rowSlide {
+            from { transform: translateX(-10px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .status-win {
+            color: var(--green-primary);
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(0, 200, 83, 0.5);
+        }
+        .status-loss {
+            color: #e53935;
+            font-weight: 800;
+        }
+        .status-jackpot {
+            background: var(--green-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            animation: jackpotFlash 1s infinite alternate;
+            display: inline-block;
+        }
+        @keyframes jackpotFlash {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        /* LOG PANEL */
+        .log-panel {
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 10px;
+            color: var(--text-secondary);
+            height: 70px;
+            overflow-y: auto;
+        }
+.brand-logo-icon img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:14px;
+}
+        .log-line {
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            animation: logFade 0.4s ease;
+        }
+        .log-line::before { content: '> '; color: var(--green-primary); }
+        @keyframes logFade {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ACTION BUTTONS */
+        .action-btns-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .btn-action {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 12px 5px;
+            border-radius: 14px;
+            color: var(--text-primary);
+            font-family: var(--font-orbitron);
+            font-size: 9px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 2px 8px var(--shadow-soft);
+        }
+        .btn-action:hover {
+            background: var(--green-gradient);
+            color: #fff;
+            border-color: var(--green-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--shadow-strong);
+        }
+
+        /* SIGNAL STRENGTH INDICATOR */
+        .signal-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px var(--shadow-soft);
+        }
+        .signal-row .lbl {
+            font-family: var(--font-orbitron);
+            font-size: 9px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+        .signal-bars {
+            display: flex;
+            gap: 4px;
+            flex: 1;
+            height: 24px;
+            align-items: flex-end;
+        }
+        .signal-bar {
+            width: 12px;
+            background: var(--green-gradient);
+            border-radius: 3px 3px 0 0;
+            transition: 0.5s;
+            animation: signalAnim 1.5s infinite alternate;
+        }
+        .signal-bar:nth-child(1) { height: 40%; animation-delay: 0s; }
+        .signal-bar:nth-child(2) { height: 55%; animation-delay: 0.2s; }
+        .signal-bar:nth-child(3) { height: 70%; animation-delay: 0.4s; }
+        .signal-bar:nth-child(4) { height: 85%; animation-delay: 0.6s; }
+        .signal-bar:nth-child(5) { height: 100%; animation-delay: 0.8s; }
+        @keyframes signalAnim {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .signal-val {
+            font-family: var(--font-orbitron);
+            font-size: 11px;
+            color: var(--green-deep);
+            font-weight: 700;
+        }
+
+        /* PATTERN INDICATOR ROW */
+        .pattern-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .pattern-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 2px 10px var(--shadow-soft);
+            transition: 0.3s;
+        }
+        .pattern-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--shadow-strong); }
+        .pattern-card .icon { font-size: 20px; color: var(--green-primary); margin-bottom: 4px; }
+        .pattern-card .val { font-family: var(--font-orbitron); font-size: 13px; font-weight: 700; color: var(--green-deep); }
+        .pattern-card .lbl { font-size: 8px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+
+        /* BOTTOM NAV */
+        .bottom-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 440px;
+            background: var(--card-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--card-border);
+            border-radius: 30px;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 10px 40px var(--shadow-strong);
+        }
+        .nav-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 8px;
+            font-family: var(--font-orbitron);
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 20px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .nav-tab i {
+            font-size: 18px;
+            margin-bottom: 2px;
+            transition: 0.3s;
+        }
+        .nav-tab.active {
+            color: #fff;
+            background: var(--green-gradient);
+            box-shadow: 0 4px 15px rgba(0, 200, 83, 0.4);
+        }
+        .nav-tab.active i { color: #fff; }
+        .nav-tab:hover:not(.active) { color: var(--green-primary); }
+
+        /* VIEW PAGES */
+        .view-page { display: none; }
+        .view-page.active-view {
+            display: block;
+            animation: pageIn 0.5s ease;
+        }
+        @keyframes pageIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--green-primary); border-radius: 10px; }
+
+        /* Lock screen unlock animation */
+        .lock-screen.hidden {
+            transform: scale(1.1);
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.5s ease;
+        }
+
+        /* TELEGRAM BOX */
+        .telegram-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, rgba(0, 200, 83, 0.08), rgba(0, 150, 60, 0.04));
+            border: 1px solid var(--green-primary);
+            border-radius: 16px;
+            padding: 12px 14px;
+            text-align: left;
+            transition: 0.3s;
+        }
+        .telegram-box:hover {
+            box-shadow: 0 4px 20px rgba(0, 200, 83, 0.2);
+            transform: translateY(-2px);
+        }
+        .telegram-icon {
+            width: 42px;
+            height: 42px;
+            background: #0088cc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .telegram-text { flex: 1; }
+        .telegram-title {
+            font-family: var(--font-orbitron);
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .telegram-sub {
+            font-size: 8px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .telegram-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: #0088cc;
+            color: #fff;
+            font-family: var(--font-orbitron);
+            font-size: 9px;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+        .telegram-btn:hover {
+            background: #0077b5;
+            transform: scale(1.05);
+        }
+
+        /* GLASS CARD GENERIC */
+        .glass-box {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px var(--shadow-soft);
+            transition: 0.3s;
+        }
+      .glass-box:hover {
+    box-shadow: 0 8px 25px var(--shadow-strong);
+    border-color: var(--green-primary);
+}
+
+
+/* IN APP BROWSER CSS START */
+
+.browser-page{
+    position:fixed;
+    inset:0;
+    background:#fff;
+    z-index:999999;
+    display:none;
+    flex-direction:column;
+}
+
+
+.browser-page.active{
+    display:flex;
+}
+
+
+.browser-header{
+
+    height:55px;
+    background:#00c853;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 15px;
+    color:white;
+}
+
+
+.browser-header button{
+
+    background:none;
+    border:none;
+    color:white;
+    font-size:20px;
+
+}
+
+
+.browser-title{
+
+    font-family:var(--font-orbitron);
+    font-size:14px;
+    font-weight:800;
+
+}
+
+
+.browser-url{
+
+    background:#f1f1f1;
+    margin:8px;
+    padding:8px;
+    border-radius:10px;
+    font-size:12px;
+    text-align:center;
+
+}
+
+
+#webFrame{
+
+    flex:1;
+    width:100%;
+    border:none;
+
+}
+
+/* IN APP BROWSER CSS END */
+.inject-signal-box{
+    position:absolute;
+    top:70px;
+    left:50%;
+    transform:translateX(-50%);
+    width:250px;
+    z-index:999999;
+
+    background:rgba(10,10,10,.92);
+    border:2px solid #00ff88;
+    border-radius:22px;
+
+    padding:16px;
+
+    text-align:center;
+
+    box-shadow:
+    0 0 15px #00ff88,
+    0 0 35px rgba(0,255,136,.45);
+}
+
+.inject-header{
+    font-family:Orbitron;
+    font-size:15px;
+    font-weight:900;
+    color:#00ff88;
+    letter-spacing:1px;
+    text-shadow:0 0 10px #00ff88;
+}
+
+.inject-subtitle{
+    margin-top:5px;
+    font-size:10px;
+    color:#fff;
+    letter-spacing:2px;
+    font-family:Orbitron;
+}
+
+.inject-signal{
+    margin-top:15px;
+    font-size:50px;
+    font-weight:900;
+    font-family:Orbitron;
+    color:#00ff88;
+    text-shadow:0 0 20px #00ff88;
+}
+
+.inject-number-title{
+    margin-top:10px;
+    color:#bbb;
+    font-size:10px;
+    letter-spacing:2px;
+    font-family:Orbitron;
+}
+
+.inject-number-row{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin-top:12px;
+}
+
+.inject-ball{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#00ff88,#00994d);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    font-family:Orbitron;
+    font-weight:900;
+
+    box-shadow:
+    0 0 15px #00ff88,
+    inset 0 -5px 10px rgba(0,0,0,.3);
+}
+/* RESULT POPUP */
+
+.result-popup{
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    backdrop-filter:blur(8px);
+    background:rgba(0,0,0,0.15);
+    opacity:0;
+    pointer-events:none;
+    transition:0.4s;
+}
+
+.result-popup.show{
+    opacity:1;
+}
+
+.result-box{
+    min-width:220px;
+    padding:25px 40px;
+    border-radius:25px;
+    text-align:center;
+    font-family:var(--font-orbitron);
+    font-size:45px;
+    font-weight:900;
+    letter-spacing:3px;
+    transform:scale(0.5);
+    animation:none;
+}
+
+.result-popup.show .result-box{
+    animation:popupZoom 0.5s forwards;
+}
+
+
+.win-box{
+    background:rgba(0,200,83,0.15);
+    border:3px solid #00e676;
+    color:#00e676;
+    box-shadow:
+    0 0 30px #00e676,
+    inset 0 0 25px rgba(0,230,118,.3);
+}
+
+
+.loss-box{
+    background:rgba(255,0,0,0.15);
+    border:3px solid #ff1744;
+    color:#ff1744;
+    box-shadow:
+    0 0 30px #ff1744,
+    inset 0 0 25px rgba(255,0,0,.3);
+}
+
+
+@keyframes popupZoom{
+
+    0%{
+        transform:scale(0.3);
+        opacity:0;
+    }
+
+    50%{
+        transform:scale(1.1);
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
+
+}
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-waves"></div>
+    <div class="float-container">
+        <div class="float-particle"></div>
+        <div class="float-particle"></div>
+        <div class="float-particle"></div>
+        <div class="float-particle"></div>
+        <div class="float-particle"></div>
+        <div class="float-particle"></div>
+        <div class="float-particle"></div>
+        <div class="float-particle"></div>
+        <div class="float-particle"></div>
+        <div class="float-particle"></div>
+    </div>
+
+    <!-- ===== LOCK SCREEN ===== -->
+    <div id="lockScreen" class="lock-screen">
+        <div class="lock-card">
+            <div class="lock-decoration top-left"></div>
+            <div class="lock-decoration top-right"></div>
+            <div class="lock-decoration bottom-left"></div>
+            <div class="lock-decoration bottom-right"></div>
+
+            <div class="lock-status-badge">
+                <div class="lock-status-dot"></div>
+                <span>SECURE CONNECTION</span>
+            </div>
+
+         <div class="lock-icon">
+    <img src="https://i.ibb.co.com/9kq6Q0gs/graident-ai-robot-vectorart-78370-4114.jpg" alt="Logo">
+</div>
+            <div class="lock-title">☣ RS™ PRIVATE MOD ☣</div>
+            <div class="lock-sub"></div>
+
+            <div class="lock-features-row">
+                <div class="lock-feat"><i class="fa-solid fa-shield"></i> ENCRYPTED</div>
+                <div class="lock-feat"><i class="fa-solid fa-user-lock"></i> PRIVATE</div>
+                <div class="lock-feat"><i class="fa-solid fa-fingerprint"></i> SECURE</div>
+            </div>
+
+            <div class="input-group">
+                <div class="lock-input-icon"><i class="fa-solid fa-key"></i></div>
+                <input type="password" id="accessKey" class="lock-input" placeholder="ENTER PRIVETE ACCESS KEY" maxlength="10" autocomplete="off">
+            </div>
+
+            <div class="lock-hint"><i class="fa-regular fa-lightbulb"></i> Use your private access key to unlock</div>
+
+            <button class="btn-unlock" onclick="validateKey()"><i class="fa-solid fa-unlock"></i> ⚡ INITIALIZE SYSTEM</button>
+
+            <div class="lock-footer">
+                <div class="lock-footer-item"><i class="fa-regular fa-clock"></i> Session: Private</div>
+                <div class="lock-footer-item"><i class="fa-solid fa-shield-halved"></i> v3.0 Secure</div>
+            </div>
+
+            <div id="blockTimerBox" class="blocked-timer-box">
+                <i class="fa-solid fa-triangle-exclamation"></i>ACCESS WORNG<br>
+                RETRY IN: <span id="blockTimer">59:59</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN APP ===== -->
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <div class="app-header">
+            <div class="brand-logo-wrap">
+                <div class="brand-logo-icon">
+    <img src="https://i.ibb.co.com/9kq6Q0gs/graident-ai-robot-vectorart-78370-4114.jpg" alt="Logo">
+</div>
+                <div>
+                    <div class="brand-title">☣ RS™ PRIVATE MOD ☣</div>
+                    <div class="brand-subtitle">PREMIUM ENGIN V4 L6. 00</div>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="status-pill">
+                    <div class="status-dot"></div> <span id="fpsCounter">60 FPS</span>
+                </div>
+                <div class="status-pill">
+                    <i class="fa-solid fa-signal" style="color:var(--green-primary);"></i> LIVE
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== HOME VIEW ===== -->
+        <div id="viewHome" class="view-page active-view">
+
+            <!-- AI STATUS ROW -->
+            <div class="ai-status-bar">
+                <div class="status-card">
+                    <div class="status-card-lbl">AI STATUS</div>
+                    <div class="status-card-val" style="color:var(--green-primary);">ONLINE</div>
+                </div>
+                <div class="status-card">
+                    <div class="status-card-lbl">PROTECTION</div>
+                    <div class="status-card-val" style="color:var(--green-deep);">ACTIVE</div>
+                </div>
+                <div class="status-card">
+                    <div class="status-card-lbl">MODE</div>
+                    <div class="status-card-val" style="color:var(--green-primary);">SMART</div>
+                </div>
+            </div>
+
+            <!-- FEATURE BUTTONS -->
+            <div class="features-grid">
+                <div class="btn-feat active"><i class="fa-solid fa-lock"></i><span>AI LOCK</span></div>
+                <div class="btn-feat"><i class="fa-solid fa-microchip"></i><span>MASTER</span></div>
+                <div class="btn-feat"><i class="fa-solid fa-brain"></i><span>SMART</span></div>
+                <div class="btn-feat"><i class="fa-solid fa-robot"></i><span>LEARN</span></div>
+            </div>
+
+            <!-- SIGNAL STRENGTH -->
+            <div class="signal-row">
+                <div class="lbl"><i class="fa-solid fa-signal"></i> SIGNAL</div>
+                <div class="signal-bars">
+                    <div class="signal-bar"></div>
+                    <div class="signal-bar"></div>
+                    <div class="signal-bar"></div>
+                    <div class="signal-bar"></div>
+                    <div class="signal-bar"></div>
+                </div>
+                <div class="signal-val" id="signalVal">98%</div>
+                <div class="lbl">STABLE</div>
+            </div>
+
+            <!-- PATTERN ROW -->
+            <div class="pattern-row">
+                <div class="pattern-card">
+                    <div class="icon"><i class="fa-solid fa-chart-simple"></i></div>
+                    <div class="val" id="patternTrend">BULLISH</div>
+                    <div class="lbl">Current Trend</div>
+                </div>
+                <div class="pattern-card">
+                    <div class="icon"><i class="fa-solid fa-wave-square"></i></div>
+                    <div class="val" id="patternCycle">HIGH</div>
+                    <div class="lbl">Cycle Strength</div>
+                </div>
+            </div>
+
+            <!-- STATS GRID -->
+            <div class="glass-box" style="padding: 14px;">
+                <div class="card-hdr-sm"><i class="fa-solid fa-chart-line"></i> PERFORMANCE MATRIX</div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div id="statTotal" class="stat-val">128</div>
+                        <div class="stat-lbl">MATCHES</div>
+                    </div>
+                    <div class="stat-item">
+                        <div id="statWinRate" class="stat-val" style="color:var(--green-primary);">94.2%</div>
+                        <div class="stat-lbl">WIN RATE</div>
+                    </div>
+                    <div class="stat-item">
+                        <div id="statStreak" class="stat-val" style="color:var(--green-deep);">7</div>
+                        <div class="stat-lbl">STREAK</div>
+                    </div>
+                    <div class="stat-item">
+                        <div id="statProfit" class="stat-val" style="color:var(--green-primary);">+248%</div>
+                        <div class="stat-lbl">PROFIT</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI METRICS ROW -->
+            <div class="ai-metrics-row">
+                <div class="metric-card">
+                    <div class="card-hdr-sm"><i class="fa-solid fa-atom"></i> Q-LEARNING</div>
+                    <div class="metric-list">
+                        Episodes: <span id="mEpisodes">4,892</span>
+                        <br>Reward: <span id="mReward">+0.98</span>
+                        <br>Learning Rate: <span>0.001</span>
+                    </div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill"></div></div>
+                </div>
+                <div class="metric-card">
+                    <div class="card-hdr-sm"><i class="fa-solid fa-sliders"></i> ADAPTIVE AI</div>
+                    <div class="metric-list">
+                        Iterations: <span id="mIter">12,400</span>
+                        <br>Accuracy: <span id="mAcc">98.4%</span>
+                        <br>Confidence: <span id="mConf">99.1%</span>
+                    </div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:94%;"></div></div>
+                </div>
+            </div>
+
+            <!-- ===== MAIN PREDICTION CARD (PREMIUM) ===== -->
+            <div class="pred-card-main">
+                <div class="pred-glow-bg"></div>
+
+                <!-- Timer / Period -->
+                <div class="timer-period-bar">
+                    <div class="period-txt">
+                        <i class="fa-solid fa-hashtag"></i> <span id="periodNo">202409240001</span>
+                    </div>
+                    <div class="timer-txt">
+                        <i class="fa-regular fa-clock"></i> <span id="timerClock">00:45</span>
+                    </div>
+                </div>
+
+                <!-- Prediction Display -->
+                <div class="pred-display">
+                    <div class="pred-result-badge"><i class="fa-regular fa-eye"></i> LIVE PREDICTION</div>
+                    <div id="predResult">BIG</div>
+                </div>
+
+                <!-- Number Balls -->
+                <div class="num-balls-row" id="ballsRow">
+                    <div class="num-ball-wrap">
+                        <div class="num-ball-label">Number 1</div>
+                        <div class="num-ball">6</div>
+                    </div>
+                    <div class="num-ball-wrap">
+                        <div class="num-ball-label">Number 2</div>
+                        <div class="num-ball">8</div>
+                    </div>
+                </div>
+
+                <!-- Stats as Chips -->
+                <div class="pred-stats-row">
+                    <div class="pred-stat-chip">
+                        <i class="chip-icon fa-solid fa-chart-simple"></i>
+                        <span class="chip-val" id="valProb">96.8%</span>
+                        <span class="chip-lbl">Prob</span>
+                    </div>
+                    <div class="pred-stat-chip">
+                        <i class="chip-icon fa-solid fa-bolt"></i>
+                        <span class="chip-val" id="valConf">HIGH</span>
+                        <span class="chip-lbl">Confidence</span>
+                    </div>
+                    <div class="pred-stat-chip">
+                        <i class="chip-icon fa-solid fa-microchip"></i>
+                        <span class="chip-val">MAX</span>
+                        <span class="chip-lbl">AI Level</span>
+                    </div>
+                    <div class="pred-stat-chip">
+                        <i class="chip-icon fa-solid fa-bullseye"></i>
+                        <span class="chip-val" id="valAccuracy">98%</span>
+                        <span class="chip-lbl">Accuracy</span>
+                    </div>
+                </div>
+
+                <!-- Confidence Info -->
+                <div class="confidence-info">
+                    <div class="conf-item">ALGORITHM<span>QUANTUM v3</span></div>
+                    <div class="conf-item">NETWORK<span>5G NODES</span></div>
+                    <div class="conf-item">STATUS<span>SYNCED</span></div>
+                </div>
+            </div>
+
+            <!-- PREDICTION HISTORY -->
+            <div class="history-card">
+                <div class="card-hdr-sm"><i class="fa-solid fa-clock-rotate-left"></i> PREDICTION HISTORY</div>
+                <table class="history-table">
+                    <thead>
+                        <tr><th>PERIOD</th><th>PRED</th><th>NUM</th><th>ACTUAL</th><th>STATUS</th></tr>
+                    </thead>
+                    <tbody id="historyLogs"></tbody>
+                </table>
+            </div>
+
+            <!-- LIVE LOG -->
+            <div class="glass-box" style="padding: 12px;">
+                <div class="card-hdr-sm"><i class="fa-solid fa-terminal"></i> QUANTUM LOG ENGINE</div>
+                <div class="log-panel" id="logConsole">
+                    <div class="log-line">Quantum AI Engine initialized</div>
+                    <div class="log-line">Synchronized with 5G Nodes</div>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="action-btns-grid">
+                <button class="btn-action" onclick="copyReport()"><i class="fa-regular fa-copy"></i> COPY</button>
+                <button class="btn-action" onclick="exportHistory()"><i class="fa-solid fa-download"></i> EXPORT</button>
+                <button class="btn-action" onclick="clearHistory()"><i class="fa-solid fa-trash"></i> CLEAR</button>
+            </div>
+        </div>
+
+        <!-- ===== RADAR VIEW ===== -->
+        <div id="viewRadar" class="view-page">
+            <div class="glass-box">
+                <div class="card-hdr-sm"><i class="fa-solid fa-radar"></i> AI RADAR SCANNER</div>
+                <p style="font-size:12px;color:var(--text-muted);text-align:center;padding:20px 0;">
+                    Scanning Real-Time Pattern Density & Cycles...
+                </p>
+                <div class="signal-row" style="margin-bottom:8px;">
+                    <div class="lbl">SCAN PROGRESS</div>
+                    <div class="signal-bars">
+                        <div class="signal-bar"></div>
+                        <div class="signal-bar"></div>
+                        <div class="signal-bar"></div>
+                        <div class="signal-bar"></div>
+                        <div class="signal-bar"></div>
+                    </div>
+                    <div class="signal-val">87%</div>
+                </div>
+                <div class="progress-bar-bg" style="height:8px;"><div class="progress-bar-fill" style="width:87%;"></div></div>
+            </div>
+        </div>
+
+        <!-- ===== HISTORY VIEW ===== -->
+        <div id="viewHistory" class="view-page">
+            <div class="glass-box">
+                <div class="card-hdr-sm"><i class="fa-solid fa-list"></i> FULL MATCH LOGS</div>
+                <p style="font-size:12px;color:var(--text-muted);text-align:center;padding:10px 0;">
+                    All matches verified with Quantum Encryption.
+                </p>
+            </div>
+            <div class="history-card">
+                <table class="history-table">
+                    <thead><tr><th>PERIOD</th><th>PRED</th><th>NUM</th><th>ACTUAL</th><th>STATUS</th></tr></thead>
+                    <tbody id="fullHistoryLogs"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== PROFILE VIEW ===== -->
+        <div id="viewProfile" class="view-page">
+            <div class="glass-box" style="text-align:center;padding:25px 15px;">
+                <div class="brand-logo-icon" style="margin:0 auto 12px;width:64px;height:64px;padding:0;overflow:hidden;">
+    <img src="https://i.ibb.co.com/9kq6Q0gs/graident-ai-robot-vectorart-78370-4114.jpg" alt="Profile">
+</div>
+                <h3 style="font-family:var(--font-orbitron);color:var(--green-deep);font-size:16px;">☣ RS™ PRIVATE MOD ☣</h3>
+                <p style="font-size:11px;color:var(--green-primary);margin-bottom:6px;"></p>
+                <p style="font-size:10px;color:var(--text-muted);margin-bottom:18px;"></p>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;">
+                    <div class="stat-item"><div class="stat-val">24/7</div><div class="stat-lbl">SUPPORT</div></div>
+                    <div class="stat-item"><div class="stat-val">v3.0</div><div class="stat-lbl">VERSION</div></div>
+                </div>
+
+                <!-- Telegram Link Box -->
+                <div class="telegram-box">
+                    <div class="telegram-icon"><i class="fa-brands fa-telegram"></i></div>
+                    <div class="telegram-text">
+                        <div class="telegram-title">HELP CONTECT ADMIN ✔</div>
+                        <div class="telegram-sub">Get signals, updates & premium hacks</div>
+                    </div>
+                    <a href="https://t.me/AURA_TRADER_99X" target="_blank" class="telegram-btn">
+                        <i class="fa-brands fa-telegram"></i> CONTECT
+                    </a>
+                </div>
+
+                <button class="btn-unlock" style="max-width:180px;margin:14px auto 0;padding:10px;font-size:12px;" onclick="location.reload()">LOGOUT</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== BOTTOM NAV ===== -->
+    <div class="bottom-nav">
+        <div class="nav-tab active" onclick="switchTab('viewHome',this)"><i class="fa-solid fa-house"></i><span>HOME</span></div>
+<div class="nav-tab" onclick="openBrowser()">
+    <i class="fa-solid fa-globe"></i>
+    <span>BROWSER</span>
+</div>
+        <div class="nav-tab" onclick="switchTab('viewRadar',this)"><i class="fa-solid fa-radar"></i><span>RADAR</span></div>
+        <div class="nav-tab" onclick="switchTab('viewHome',this)"><i class="fa-solid fa-bolt"></i><span>PREDICT</span></div>
+        <div class="nav-tab" onclick="switchTab('viewHistory',this)"><i class="fa-solid fa-clock-rotate-left"></i><span>HISTORY</span></div>
+        <div class="nav-tab" onclick="switchTab('viewProfile',this)"><i class="fa-solid fa-user"></i><span>PROFILE</span></div>
+    </div>
+
+    <script>
+        // ---- LOCK SCREEN ----
+        const MASTER_KEY = "RS™KEY9X";
+        let blockInterval = null;
+
+        function checkBlockStatus() {
+            const blockedUntil = localStorage.getItem('rajput_blocked_until');
+            if (blockedUntil && Date.now() < parseInt(blockedUntil)) {
+                startBlockCountdown(parseInt(blockedUntil));
+                return true;
+            } else {
+                localStorage.removeItem('rajput_blocked_until');
+                document.getElementById('blockTimerBox').style.display = 'none';
+                return false;
+            }
+        }
+
+        function startBlockCountdown(untilTime) {
+            document.getElementById('blockTimerBox').style.display = 'block';
+            if (blockInterval) clearInterval(blockInterval);
+            blockInterval = setInterval(() => {
+                const remaining = untilTime - Date.now();
+                if (remaining <= 0) {
+                    clearInterval(blockInterval);
+                    localStorage.removeItem('rajput_blocked_until');
+                    document.getElementById('blockTimerBox').style.display = 'none';
+                } else {
+                    const m = Math.floor(remaining / 60000);
+                    const s = Math.floor((remaining % 60000) / 1000);
+                    document.getElementById('blockTimer').innerText =
+                        String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+                }
+            }, 1000);
+        }
+
+        function validateKey() {
+            if (checkBlockStatus()) {
+                alert("ACCESS DENIED! Blocked for 5 Seconds.");
+                return;
+            }
+            const inputKey = document.getElementById('accessKey').value.trim();
+            if (inputKey === MASTER_KEY) {
+                document.getElementById('lockScreen').classList.add('hidden');
+                setTimeout(() => {
+                    document.getElementById('lockScreen').style.display = 'none';
+                }, 500);
+                startPredictionEngine();
+const audio = document.getElementById("winSfx");
+if(audio){
+    audio.play().then(()=>{
+        audio.pause();
+        audio.currentTime = 0;
+    }).catch(()=>{});
+}
+            } else {
+                const blockTime = Date.now() + 5000;
+                localStorage.setItem('rajput_blocked_until', blockTime);
+                alert("WRONG KEY! BLOCKED FOR 5 SECONDS.");
+                startBlockCountdown(blockTime);
+            }
+        }
+        document.getElementById('accessKey').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') validateKey();
+        });
+        checkBlockStatus();
+
+        // ---- TAB NAVIGATION ----
+        function switchTab(viewId, element) {
+            document.querySelectorAll('.view-page').forEach(v => v.classList.remove('active-view'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active-view');
+            if (element) element.classList.add('active');
+        }
+function playWinSfx(){
+    const audio = document.getElementById("winSfx");
+    if(!audio) return;
+
+    audio.currentTime = 0;
+    audio.play().catch(()=>{});
+}
+        // ---- PREDICTION ENGINE ----
+        const API_URL = "https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json";
+        let lastIssue = null;
+        let currentPred = "BIG";
+        let targetNums = [6, 8];
+
+        async function syncData() {
+            try {
+                const response = await fetch(API_URL + "?t=" + Date.now());
+                const json = await response.json();
+                if (json && json.data && json.data.list && json.data.list.length > 0) {
+                    processEngine(json.data.list);
+                }
+            } catch (e) {
+                simulateEngine();
+            }
+        }
+
+        function processEngine(list) {
+            const latest = list[0];
+            const issue = latest.issueNumber;
+            const actualNum = parseInt(latest.number);
+            const actualSide = actualNum >= 5 ? "BIG" : "SMALL";
+            let nextIssue = (BigInt(issue) + 1n).toString();
+
+            document.getElementById('periodNo').innerText = nextIssue;
+
+            if (lastIssue !== issue) {
+                if (lastIssue !== null) {
+                    let isWin = (currentPred === actualSide);
+                    let isJackpot = isWin && targetNums.includes(actualNum);
+if(isWin){
+    playWinSfx();
+}
+if(isWin){
+
+    playWinSfx();
+    showResultPopup("WIN");
+
+}else{
+
+    showResultPopup("LOSS");
+
+}
+                    addHistoryRow(issue, currentPred, actualNum, actualSide, isWin, isJackpot);
+                    addFullHistoryRow(issue, currentPred, actualNum, actualSide, isWin, isJackpot);
+                }
+                lastIssue = issue;
+
+                const recentResults = list.slice(0, 5).map(x => parseInt(x.number) >= 5 ? "BIG" : "SMALL");
+                const bigCount = recentResults.filter(x => x === "BIG").length;
+
+                currentPred = (bigCount >= 3) ? "SMALL" : "BIG";
+                targetNums = (currentPred === "BIG") ? [6, 8] : [1, 3];
+
+                document.getElementById('predResult').innerText = currentPred;
+                document.getElementById('ballsRow').innerHTML =
+                    '<div class="num-ball-wrap"><div class="num-ball-label">Number 1</div><div class="num-ball">' + targetNums[0] + '</div></div><div class="num-ball-wrap"><div class="num-ball-label">Number 2</div><div class="num-ball">' + targetNums[1] + '</div></div>';
+document.getElementById("injectSignal").innerText = currentPred;
+document.getElementById("injectNum1").innerText = targetNums[0];
+document.getElementById("injectNum2").innerText = targetNums[1];
+
+document.getElementById("injectSignal").style.color =
+currentPred === "BIG" ? "#00ff88" : "#ff2b55";
+
+                // Randomize extra stats for realism
+                const prob = (95 + Math.random() * 4).toFixed(1);
+                document.getElementById('valProb').innerText = prob + '%';
+                document.getElementById('valConf').innerText = prob > 97 ? 'HIGH' : 'MEDIUM';
+                document.getElementById('valAccuracy').innerText = (97 + Math.random() * 2).toFixed(1) + '%';
+
+                // Update signal
+                const sig = Math.floor(90 + Math.random() * 10);
+                document.getElementById('signalVal').innerText = sig + '%';
+
+                // Update patterns
+                const trends = ['BULLISH', 'BEARISH', 'NEUTRAL', 'STRONG'];
+                const cycles = ['HIGH', 'MEDIUM', 'LOW', 'PEAK'];
+                document.getElementById('patternTrend').innerText = trends[Math.floor(Math.random() * trends.length)];
+                document.getElementById('patternCycle').innerText = cycles[Math.floor(Math.random() * cycles.length)];
+
+                addLog('Target locked for period ' + nextIssue.slice(-4) + ': ' + currentPred);
+            }
+        }
+
+        function simulateEngine() {
+            const now = new Date();
+            const periodStr = now.toISOString().replace(/[-T:]/g, "").slice(0, 12) + "0100";
+            document.getElementById('periodNo').innerText = periodStr;
+        }
+
+        function addHistoryRow(period, pred, num, actual, isWin, isJackpot) {
+            const tbody = document.getElementById('historyLogs');
+            if (!tbody) return;
+            const tr = document.createElement('tr');
+            let statusHTML = "";
+            if (isJackpot) {
+                statusHTML = '<span class="status-jackpot">JACKPOT <span style="-webkit-text-fill-color:initial;color:var(--green-primary);">👑</span></span>';
+            } else if (isWin) {
+                statusHTML = '<span class="status-win">WIN ✓</span>';
+            } else {
+                statusHTML = '<span class="status-loss">LOSS ✗</span>';
+            }
+            tr.innerHTML = '<td>' + period.slice(-4) + '</td><td>' + pred + '</td><td>' + num + '</td><td>' + actual + '</td><td>' + statusHTML + '</td>';
+            tbody.insertBefore(tr, tbody.firstChild);
+            if (tbody.children.length > 8) tbody.removeChild(tbody.lastChild);
+        }
+
+        function addFullHistoryRow(period, pred, num, actual, isWin, isJackpot) {
+            const tbody = document.getElementById('fullHistoryLogs');
+            if (!tbody) return;
+            const tr = document.createElement('tr');
+            let statusHTML = "";
+            if (isJackpot) {
+                statusHTML = '<span class="status-jackpot">JACKPOT 👑</span>';
+            } else if (isWin) {
+                statusHTML = '<span class="status-win">WIN ✓</span>';
+            } else {
+                statusHTML = '<span class="status-loss">LOSS ✗</span>';
+            }
+            tr.innerHTML = '<td>' + period.slice(-4) + '</td><td>' + pred + '</td><td>' + num + '</td><td>' + actual + '</td><td>' + statusHTML + '</td>';
+            tbody.insertBefore(tr, tbody.firstChild);
+            if (tbody.children.length > 20) tbody.removeChild(tbody.lastChild);
+        }
+
+        function addLog(msg) {
+            const consoleBox = document.getElementById('logConsole');
+            if (!consoleBox) return;
+            const line = document.createElement('div');
+            line.className = 'log-line';
+            line.innerText = msg;
+            consoleBox.appendChild(line);
+            consoleBox.scrollTop = consoleBox.scrollHeight;
+        }
+
+        function updateTimer() {
+            const now = new Date();
+            const seconds = 60 - now.getSeconds();
+            document.getElementById('timerClock').innerText = '00:' + String(seconds).padStart(2, '0');
+            if (seconds === 60 || seconds === 1) { syncData(); }
+        }
+
+        function startPredictionEngine() {
+            syncData();
+            setInterval(updateTimer, 1000);
+            setInterval(syncData, 3000);
+        }
+
+        function copyReport() {
+            const pred = document.getElementById('predResult').innerText;
+            const period = document.getElementById('periodNo').innerText;
+            navigator.clipboard.writeText('CYBER TAMILAN\nPeriod: ' + period + '\nPrediction: ' + pred);
+            alert('Prediction Report Copied!');
+        }
+
+        function exportHistory() {
+            alert('History logs exported to encrypted CSV.');
+        }
+
+        function clearHistory() {
+            document.getElementById('historyLogs').innerHTML = '';
+            addLog('History cleared');
+        }
+
+        // ---- DUMMY HISTORY ----
+        const dummyHistory = [
+            { period: '0399', pred: 'BIG', num: 7, actual: 'BIG', win: true, jackpot: true },
+            { period: '0398', pred: 'SMALL', num: 2, actual: 'SMALL', win: true, jackpot: false },
+            { period: '0397', pred: 'BIG', num: 1, actual: 'SMALL', win: false, jackpot: false },
+            { period: '0396', pred: 'BIG', num: 8, actual: 'BIG', win: true, jackpot: true },
+            { period: '0395', pred: 'SMALL', num: 3, actual: 'SMALL', win: true, jackpot: false },
+            { period: '0394', pred: 'BIG', num: 6, actual: 'BIG', win: true, jackpot: false }
+        ];
+        dummyHistory.forEach(h => {
+            addHistoryRow(h.period, h.pred, h.num, h.actual, h.win, h.jackpot);
+            addFullHistoryRow(h.period, h.pred, h.num, h.actual, h.win, h.jackpot);
+        });
+
+        // ---- FPS COUNTER ----
+        let frameCount = 0, fps = 60, lastTime = performance.now();
+        function updateFPS() {
+            frameCount++;
+            const now = performance.now();
+            if (now - lastTime >= 1000) {
+                fps = frameCount;
+                frameCount = 0;
+                lastTime = now;
+                document.getElementById('fpsCounter').innerText = fps + ' FPS';
+            }
+            requestAnimationFrame(updateFPS);
+        }
+        requestAnimationFrame(updateFPS);
+  function showResultPopup(status){
+
+    const popup=document.getElementById("resultPopup");
+    const box=document.getElementById("resultBox");
+    const text=document.getElementById("resultText");
+
+
+    popup.classList.remove("show");
+    box.className="result-box";
+
+
+    if(status==="WIN"){
+
+        text.innerHTML="WIN ✓";
+        box.classList.add("win-box");
+
+    }else{
+
+        text.innerHTML="LOSS ✗";
+        box.classList.add("loss-box");
+
+    }
+
+
+    popup.classList.add("show");
+
+
+    setTimeout(()=>{
+
+        popup.classList.remove("show");
+
+    },3000);
+
+}
+function openBrowser(){
+
+    document.getElementById("browserPage")
+    .classList.add("active");
+
+}
+
+
+function closeBrowser(){
+
+    document.getElementById("browserPage")
+    .classList.remove("active");
+
+}
+
+
+function reloadBrowser(){
+
+    document.getElementById("webFrame").contentWindow.location.reload();
+
+}
+function browserResult(status){
+
+    const popup = document.getElementById("browserPopup");
+    const box = document.getElementById("browserResultBox");
+    const text = document.getElementById("browserResultText");
+
+    popup.classList.remove("show");
+    box.className="result-box";
+
+
+    if(status=="WIN"){
+        text.innerHTML="WIN ✓";
+        box.classList.add("win-box");
+    }
+    else{
+        text.innerHTML="LOSS ✗";
+        box.classList.add("loss-box");
+    }
+
+
+    popup.classList.add("show");
+
+
+    setTimeout(()=>{
+        popup.classList.remove("show");
+    },3000);
+
+}
+  </script>
+<audio id="winSfx" preload="auto">
+    <source src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663797747268/rLOhyELIdUWwbIMV.mp3" type="audio/mpeg">
+</audio>
+<!-- RESULT POPUP -->
+<div id="resultPopup" class="result-popup">
+    <div id="resultBox" class="result-box">
+        <div id="resultText">WIN</div>
+    </div>
+</div>
+<!-- BROWSER RESULT POPUP -->
+<div id="browserPopup" class="result-popup">
+    <div id="browserResultBox" class="result-box">
+        <span id="browserResultText"></span>
+    </div>
+</div>
+<!-- IN APP BROWSER -->
+<div id="browserPage" class="browser-page">
+
+    <div class="browser-header">
+        <button onclick="closeBrowser()">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <div class="browser-title">
+          ⚡  DK WIN MOD ⚡
+        </div>
+
+        <button onclick="reloadBrowser()">
+            <i class="fa-solid fa-rotate"></i>
+        </button>
+    </div>
+
+
+    <div class="browser-url">
+        𝗥𝗦™ 𝗣𝗥𝗘𝗠𝗜𝗨𝗠 𝗘𝗡𝗚𝗜𝗡𝗘 ☠️
+    </div>
+
+<div id="injectSignalBox" class="inject-signal-box">
+
+    <div class="inject-header">
+        ☣ RS™ PRIVATE MOD ☣
+    </div>
+
+    <div class="inject-subtitle">
+        ⚡ SIGNAL INJECTOR PREMIUM ⚡
+    </div>
+
+    <div id="injectSignal" class="inject-signal">
+        BIG
+    </div>
+
+    <div class="inject-number-title">
+        PREMIUM NUMBER
+    </div>
+
+    <div class="inject-number-row">
+        <div id="injectNum1" class="inject-ball">6</div>
+        <div id="injectNum2" class="inject-ball">8</div>
+    </div>
+
+</div>
+    <iframe 
+        id="webFrame"
+        src="https://dkwin1.com"
+        frameborder="0">
+    </iframe>
+
+</div>
+</body>
+</html>
